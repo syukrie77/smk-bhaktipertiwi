@@ -22,9 +22,16 @@ const gallery = (await getCollection('gallery')).sort((a, b) => a.data.order - b
   <section class="py-14">
     <div class="container-page grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {gallery.map((item) => (
-        <article class="card p-6">
-          <h2 class="text-xl">{item.data.title}</h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.data.description}</p>
+        <article class="card overflow-hidden group transition hover:shadow-lg">
+          {item.data.image && (
+            <div class="aspect-video overflow-hidden bg-slate-100">
+              <img src={item.data.image} alt={item.data.title} class="h-full w-full object-cover transition group-hover:scale-105" loading="lazy" />
+            </div>
+          )}
+          <div class="p-6">
+            <h2 class="text-xl">{item.data.title}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.data.description}</p>
+          </div>
         </article>
       ))}
     </div>
