@@ -10,7 +10,7 @@ media_folder: public/images
 public_folder: /images
 
 site_url: https://smkbhaktipertiwi-tng.sch.id
-logo_url: https://smkbhaktipertiwi-tng.sch.id/favicon.svg
+logo_url: /logo-smk-bhaktipertiwi.jpg
 
 display_url: https://smkbhaktipertiwi-tng.sch.id
 

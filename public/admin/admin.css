@@ -1,5 +1,43 @@
-/* Styling kecil untuk halaman login Decap CMS */
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+/* Warna tema utama: Biru Navy dan Emas */
+:root {
+  --brand-primary: #1e3a8a;
+  --brand-primary-hover: #172554;
+  --brand-accent: #f59e0b;
+}
+
+/* Header atas */
+.css-1f3ksf0, .css-1p3v2r8 {
+  background-color: var(--brand-primary) !important;
+}
+
+/* Tombol utama (Save, Publish, dll) */
+button.css-1p3v2r8, 
+button.css-1j8q0a5,
+.css-1j8q0a5 {
+  background-color: var(--brand-primary) !important;
+  color: #ffffff !important;
+}
+
+button.css-1p3v2r8:hover, 
+button.css-1j8q0a5:hover {
+  background-color: var(--brand-primary-hover) !important;
+}
+
+/* Link dan teks aktif */
+a.css-1q6x2z9, 
+.css-1w8v3x7,
+.css-1k8x9y0 {
+  color: var(--brand-primary) !important;
+}
+
+/* Border input yang aktif */
+.css-1k8x9y0:focus,
+.css-1k8x9y0:focus-within {
+  border-color: var(--brand-accent) !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3) !important;
+}
+
+/* Logo di header admin (jika ada) */
+.css-1f3ksf0 img {
+  filter: brightness(0) invert(1);
 }
