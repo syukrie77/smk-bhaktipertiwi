@@ -1,6 +1,13 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const seoSchema = z.object({
+  seo_title: z.string().optional(),
+  meta_description: z.string().optional(),
+  og_image: z.string().optional(),
+  noindex: z.boolean().default(false),
+}).optional();
+
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/articles' }),
   schema: z.object({
@@ -11,6 +18,7 @@ const articles = defineCollection({
     image: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    seo: seoSchema,
   }),
 });
 
@@ -24,6 +32,7 @@ const majors = defineCollection({
     image: z.string().optional(),
     order: z.number().default(0),
     features: z.array(z.string()).default([]),
+    seo: seoSchema,
   }),
 });
 
@@ -35,6 +44,7 @@ const gallery = defineCollection({
     date: z.coerce.date().optional(),
     image: z.string().optional(),
     order: z.number().default(0),
+    seo: seoSchema,
   }),
 });
 

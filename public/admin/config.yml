@@ -41,6 +41,16 @@ collections:
       - { name: image, label: Gambar (opsional), widget: image, required: false, choose_url: true }
       - { name: featured, label: Tampilkan di Beranda, widget: boolean, default: false }
       - { name: draft, label: Draft, widget: boolean, default: false }
+      - name: seo
+        label: SEO (Opsional)
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: seo_title, label: SEO Title, widget: string, required: false, hint: "Maksimal 60 karakter. Jika kosong, gunakan Judul." }
+          - { name: meta_description, label: Meta Description, widget: text, required: false, hint: "Maksimal 160 karakter. Jika kosong, gunakan Deskripsi Singkat." }
+          - { name: og_image, label: OG Image, widget: image, required: false, hint: "Rasio 1200x630px untuk share di media sosial" }
+          - { name: noindex, label: Sembunyikan dari mesin pencari, widget: boolean, default: false, required: false }
       - { name: body, label: Isi Konten, widget: markdown }
 
   - name: majors
@@ -63,6 +73,16 @@ collections:
       - { name: image, label: Gambar (opsional), widget: image, required: false, choose_url: true }
       - { name: order, label: Urutan Tampil, widget: number, default: 0, value_type: int }
       - { name: features, label: Kompetensi, widget: list, required: false, default: [] }
+      - name: seo
+        label: SEO (Opsional)
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: seo_title, label: SEO Title, widget: string, required: false, hint: "Maksimal 60 karakter." }
+          - { name: meta_description, label: Meta Description, widget: text, required: false, hint: "Maksimal 160 karakter." }
+          - { name: og_image, label: OG Image, widget: image, required: false, hint: "Rasio 1200x630px" }
+          - { name: noindex, label: Sembunyikan dari mesin pencari, widget: boolean, default: false, required: false }
       - { name: body, label: Isi Konten, widget: markdown }
 
   - name: gallery
@@ -83,4 +103,14 @@ collections:
       - { name: date, label: Tanggal, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, required: false, picker_utc: true }
       - { name: image, label: Gambar (opsional), widget: image, required: false, choose_url: true }
       - { name: order, label: Urutan Tampil, widget: number, default: 0, value_type: int }
+      - name: seo
+        label: SEO (Opsional)
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: seo_title, label: SEO Title, widget: string, required: false, hint: "Maksimal 60 karakter." }
+          - { name: meta_description, label: Meta Description, widget: text, required: false, hint: "Maksimal 160 karakter." }
+          - { name: og_image, label: OG Image, widget: image, required: false, hint: "Rasio 1200x630px" }
+          - { name: noindex, label: Sembunyikan dari mesin pencari, widget: boolean, default: false, required: false }
       - { name: body, label: Isi Konten, widget: markdown, required: false }

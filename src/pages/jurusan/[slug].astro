@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 
 const { major } = Astro.props;
 const { Content } = await render(major);
+const { seo } = major.data;
 
 const courseSchema = {
   '@context': 'https://schema.org',
@@ -28,6 +29,10 @@ const courseSchema = {
   description={major.data.description}
   type="article"
   jsonLd={courseSchema}
+  seo_title={seo?.seo_title}
+  meta_description={seo?.meta_description}
+  og_image={seo?.og_image}
+  noindex={seo?.noindex}
 >
   <section class="bg-brand-900 py-14 text-white">
     <div class="container-page">
