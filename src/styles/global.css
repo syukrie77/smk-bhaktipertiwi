@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* Dark mode berbasis class (tema vbartalis/agency-template) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ===== Variabel tema: light ===== */
+:root {
+  --color-bg: 255 255 255;
+  --color-border: 255 255 255;
+  --color-box: 255 255 255;
+  --box-border: 229 231 235;
+  --box-sd: 226 232 240 / 0.5;
+  --heading-1: 23 37 84;
+  --heading-2: 31 41 55;
+  --heading-3: 55 65 81;
+}
+
+/* ===== Variabel tema: dark ===== */
+.dark {
+  --color-bg: 3 7 18;
+  --color-box: 17 24 39;
+  --box-border: 243 244 246 / 0.1;
+  --box-sd: 226 232 240 / 0;
+  --heading-1: 255 255 255;
+  --heading-2: 243 244 246;
+  --heading-3: 209 213 219;
+}
+
+@theme {
+  --font-sans: 'Raleway', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --breakpoint-midmd: 880px;
+
+  /* Palet biru sekolah */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #172554;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+}
+
+/* Token warna tema yang mengikuti variabel runtime (light/dark) */
+@theme inline {
+  --color-body: rgb(var(--color-bg));
+  --color-box-bg: rgb(var(--color-box));
+  --color-box-border: rgb(var(--box-border));
+  --color-box-shadow: rgb(var(--box-sd));
+  --color-heading-1: rgb(var(--heading-1));
+  --color-heading-2: rgb(var(--heading-2));
+  --color-heading-3: rgb(var(--heading-3));
+  --color-primary: #1d4ed8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--heading-3));
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: rgb(var(--heading-1));
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 3.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 1.25rem;
+    }
+  }
+
+  /* Tombol gaya agency-template: rounded-full + efek fill saat hover */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.3s ease-linear;
+  }
+  .btn-primary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    transition: all 0.3s ease-linear;
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    left: 0;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background-color: #172554;
+    opacity: 0.7;
+    transform: scale(0);
+    transform-origin: center;
+    transition: all 0.3s ease-linear;
+    z-index: -1;
+  }
+  .btn-primary:hover::after {
+    opacity: 1;
+    transform: scale(2.5);
+  }
+
+  /* Kartu gaya Service.astro: gradient slate + backdrop blur */
+  .card {
+    border-radius: 1.5rem;
+    border: 1px solid rgb(var(--box-border));
+    background-image: linear-gradient(
+      to top right,
+      rgba(241, 245, 249, 0.7),
+      rgba(228, 228, 231, 0.6)
+    );
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    backdrop-filter: blur(12px);
+  }
+  .dark .card {
+    background-image: linear-gradient(
+      to top right,
+      rgba(30, 41, 59, 0.1),
+      rgba(39, 39, 42, 0.1)
+    );
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(35px);
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(35px);
+    border-radius: 20px;
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.25);
+  }
+
+  .prose-content h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    color: rgb(var(--heading-1));
+  }
+  .prose-content h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: rgb(var(--heading-1));
+  }
+  .prose-content p {
+    margin-bottom: 1rem;
+    line-height: 1.625;
+    color: rgb(var(--heading-3));
+  }
+  .prose-content ul {
+    margin-bottom: 1rem;
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    color: rgb(var(--heading-3));
+  }
+  .prose-content li {
+    margin-bottom: 0.25rem;
+  }
+  .prose-content a {
+    color: var(--color-primary);
+    text-decoration-line: underline;
+  }
+  .prose-content strong {
+    font-weight: 600;
+    color: rgb(var(--heading-1));
+  }
+}
+
+/* ===== Penyesuaian dark mode untuk halaman yang memakai utility slate/brand ===== */
+.dark .text-slate-500,
+.dark .text-slate-600,
+.dark .text-slate-700,
+.dark .text-slate-800,
+.dark .text-slate-900 {
+  color: rgb(var(--heading-3));
+}
+.dark .bg-white {
+  background-color: rgb(var(--color-box));
+}
+.dark .bg-slate-50,
+.dark .bg-slate-100 {
+  background-color: rgb(15 23 42);
+}
+.dark .border-slate-100,
+.dark .border-slate-200 {
+  border-color: rgb(var(--box-border));
+}
+.dark .text-brand-600,
+.dark .text-brand-700,
+.dark .text-brand-800,
+.dark .text-brand-900 {
+  color: #93c5fd;
+}
+.dark .bg-brand-50,
+.dark .bg-brand-100 {
+  background-color: rgb(30 58 138 / 0.3);
+}

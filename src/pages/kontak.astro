@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `Kontak ${site.name}`,
+  url: `${site.url}/kontak/`,
+  mainEntity: {
+    '@type': 'School',
+    '@id': `${site.url}/#school`,
+    name: site.name,
+    telephone: site.phone,
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.province,
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
+  },
+};
+---
+
+<BaseLayout
+  title="Kontak & Pendaftaran"
+  description="Hubungi SMK Bhakti Pertiwi Kota Tangerang untuk informasi pendaftaran, alamat, dan kontak person."
+  jsonLd={contactSchema}
+>
+  <section class="bg-brand-900 py-14 text-white">
+    <div class="container-page">
+      <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Hubungi Kami</p>
+      <h1 class="mt-2 text-4xl text-white sm:text-5xl">Kontak & Pendaftaran</h1>
+      <p class="mt-4 max-w-2xl text-brand-100/80">
+        Silakan hubungi kami untuk informasi pendaftaran siswa baru dan program keahlian.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-page grid gap-8 lg:grid-cols-2">
+      <div class="card p-8">
+        <h2 class="text-2xl">Alamat Sekolah</h2>
+        <address class="mt-4 text-base not-italic leading-relaxed text-slate-700">
+          <strong class="text-slate-900">{site.name}</strong><br />
+          {site.address.street}<br />
+          {site.address.district} &ndash; {site.address.city}<br />
+          {site.address.province}, Indonesia
+        </address>
+
+        <h3 class="mt-8 text-lg">Telepon</h3>
+        <p class="mt-1 text-slate-700">
+          <a class="text-brand-600 hover:underline" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+        </p>
+
+        <h3 class="mt-6 text-lg">Email</h3>
+        <p class="mt-1 text-slate-700">
+          <a class="text-brand-600 hover:underline" href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+
+        <h3 class="mt-6 text-lg">Contact Person</h3>
+        <ul class="mt-1 space-y-1 text-slate-700">
+          {site.contacts.map((c) => (
+            <li><a class="text-brand-600 hover:underline" href={`tel:${c.replace(/\s/g, '')}`}>{c}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="card overflow-hidden">
+        <iframe
+          title="Peta lokasi SMK Bhakti Pertiwi Kota Tangerang"
+          src="https://www.google.com/maps?q=SMK+Bhakti+Pertiwi+Tangerang&output=embed"
+          class="h-full min-h-[420px] w-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

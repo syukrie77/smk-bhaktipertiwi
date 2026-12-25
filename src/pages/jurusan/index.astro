@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const majors = (await getCollection('majors')).sort((a, b) => a.data.order - b.data.order);
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Program Keahlian SMK Bhakti Pertiwi',
+  itemListElement: majors.map((m, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: m.data.title,
+    url: `https://smkbhaktipertiwi-tng.sch.id/jurusan/${m.id}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Program Keahlian / Jurusan"
+  description="Program keahlian di SMK Bhakti Pertiwi Kota Tangerang: Otomatisasi Tata Kelola dan Perkantoran, Akuntansi Keuangan Lembaga, dan Teknik Komputer Jaringan."
+  jsonLd={itemListSchema}
+>
+  <section class="bg-brand-900 py-14 text-white">
+    <div class="container-page">
+      <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Program Keahlian</p>
+      <h1 class="mt-2 text-4xl text-white sm:text-5xl">Jurusan</h1>
+      <p class="mt-4 max-w-2xl text-brand-100/80">
+        Tiga program keahlian yang membekali siswa dengan kompetensi sesuai kebutuhan dunia industri dan dunia kerja.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-page grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {majors.map((major) => (
+        <article class="card flex flex-col p-6">
+          <h2 class="text-xl">{major.data.shortTitle ?? major.data.title}</h2>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{major.data.description}</p>
+          <ul class="mt-4 space-y-1 text-sm text-slate-700">
+            {major.data.features.slice(0, 3).map((f) => (
+              <li class="flex gap-2"><span class="text-brand-600">✓</span><span>{f}</span></li>
+            ))}
+          </ul>
+          <a href={`/jurusan/${major.id}/`} class="mt-5 inline-flex text-sm font-semibold text-brand-600 hover:text-brand-700">
+            Detail jurusan →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

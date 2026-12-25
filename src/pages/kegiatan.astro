@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const gallery = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Kegiatan Sekolah"
+  description="Kegiatan sekolah SMK Bhakti Pertiwi Kota Tangerang: lomba, kunjungan industri, kelas industri, dan kegiatan siswa lainnya."
+>
+  <section class="bg-brand-900 py-14 text-white">
+    <div class="container-page">
+      <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Galeri</p>
+      <h1 class="mt-2 text-4xl text-white sm:text-5xl">Kegiatan Sekolah</h1>
+      <p class="mt-4 max-w-2xl text-brand-100/80">
+        Berbagai kegiatan yang membentuk pengalaman nyata siswa/i SMK Bhakti Pertiwi Kota Tangerang.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-page grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {gallery.map((item) => (
+        <article class="card p-6">
+          <h2 class="text-xl">{item.data.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.data.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

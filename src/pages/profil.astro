@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Profil Sekolah"
+  description="Profil SMK Bhakti Pertiwi Kota Tangerang: visi, misi, sasaran mutu, dan kebijakan mutu institusi."
+>
+  <section class="bg-brand-900 py-14 text-white">
+    <div class="container-page">
+      <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Tentang Kami</p>
+      <h1 class="mt-2 text-4xl text-white sm:text-5xl">Profil Sekolah</h1>
+      <p class="mt-4 max-w-2xl text-brand-100/80">{site.tagline}.</p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-page grid gap-10 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-10">
+        <div>
+          <h2 class="text-2xl">Visi</h2>
+          <p class="mt-3 leading-relaxed text-slate-700">{site.vision}</p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl">Misi</h2>
+          <ul class="mt-3 space-y-2 text-slate-700">
+            {site.mission.map((m) => (
+              <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"></span><span>{m}</span></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-2xl">Sasaran Mutu Institusi</h2>
+          <ol class="mt-3 space-y-3 text-slate-700">
+            {site.qualityTargets.map((t, i) => (
+              <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">{i + 1}</span><span>{t}</span></li>
+            ))}
+          </ol>
+        </div>
+
+        <div>
+          <h2 class="text-2xl">Kebijakan Mutu Institusi</h2>
+          <p class="mt-3 leading-relaxed text-slate-700">{site.qualityPolicy}</p>
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="card p-6">
+          <h3 class="text-base font-bold">Alamat</h3>
+          <address class="mt-2 text-sm not-italic leading-relaxed text-slate-600">
+            {site.address.street}<br />
+            {site.address.district} – {site.address.city}<br />
+            {site.address.province}, Indonesia
+          </address>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-base font-bold">Kontak</h3>
+          <p class="mt-2 text-sm text-slate-600">Telp: {site.phone}</p>
+          <p class="text-sm text-slate-600">Email: {site.email}</p>
+          <p class="text-sm text-slate-600">CP: {site.contacts.join(', ')}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

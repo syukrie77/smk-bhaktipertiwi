@@ -1,0 +1,146 @@
+---
+import { site } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/og-default.jpg',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.tagline}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const ogImage = new URL(image, Astro.site ?? site.url);
+
+const baseSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'School',
+    '@id': `${site.url}/#school`,
+    name: site.name,
+    alternateName: 'SMK Bhakti Pertiwi Kota Tangerang',
+    description: site.description,
+    url: site.url,
+    logo: `${site.url}/favicon.svg`,
+    image: `${site.url}/og-default.jpg`,
+    telephone: site.phone,
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.province,
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
+    areaServed: { '@type': 'City', name: 'Kota Tangerang' },
+    sameAs: Object.values(site.social).filter(Boolean),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    inLanguage: 'id-ID',
+    publisher: { '@id': `${site.url}/#school` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/berita/?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonicalURL.href}#webpage`,
+    url: canonicalURL.href,
+    name: pageTitle,
+    description,
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': `${site.url}/#school` },
+    inLanguage: 'id-ID',
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage.href },
+    datePublished: publishedTime?.toISOString(),
+    dateModified: modifiedTime?.toISOString(),
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: Astro.url.pathname
+    .split('/')
+    .filter(Boolean)
+    .reduce<Array<Record<string, unknown>>>(
+      (acc, segment, i, arr) => {
+        const url = `${site.url}/${arr.slice(0, i + 1).join('/')}/`;
+        acc.push({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: segment.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+          item: url,
+        });
+        return acc;
+      },
+      [{ '@type': 'ListItem', position: 1, name: 'Beranda', item: `${site.url}/` }],
+    ),
+};
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [...baseSchemas, breadcrumbSchema, ...extraSchemas];
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL.href} />
+<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+<meta name="author" content={site.name} />
+<meta name="keywords" content="SMK Bhakti Pertiwi, SMK Kota Tangerang, sekolah vokasi Tangerang, Teknik Komputer Jaringan, Akuntansi Keuangan Lembaga, Administrasi Perkantoran, SMK siap kerja" />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#1d4ed8" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL.href} />
+<meta property="og:image" content={ogImage.href} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={pageTitle} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage.href} />
+
+<!-- AI / LLM discovery -->
+<link rel="alternate" type="text/markdown" title="LLM-friendly content" href="/llms.txt" />
+<link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href="/rss.xml" />
+
+<!-- Structured Data (JSON-LD) -->
+{allSchemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

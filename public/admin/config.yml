@@ -1,0 +1,86 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+locale: id
+
+media_folder: public/images
+public_folder: /images
+
+site_url: https://smkbhaktipertiwi-tng.sch.id
+logo_url: https://smkbhaktipertiwi-tng.sch.id/favicon.svg
+
+display_url: https://smkbhaktipertiwi-tng.sch.id
+
+collections:
+  - name: articles
+    label: Berita & Artikel
+    label_singular: Berita / Artikel
+    folder: src/content/articles
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    preview_path: 'berita/{{slug}}'
+    summary: '{{title}} ({{date}})'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: description, label: Deskripsi Singkat, widget: text }
+      - { name: date, label: Tanggal, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+      - name: category
+        label: Kategori
+        widget: select
+        options:
+          - { label: Artikel, value: Artikel }
+          - { label: Berita, value: Berita }
+        default: Berita
+      - { name: image, label: Gambar (opsional), widget: image, required: false, choose_url: true }
+      - { name: featured, label: Tampilkan di Beranda, widget: boolean, default: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+      - { name: body, label: Isi Konten, widget: markdown }
+
+  - name: majors
+    label: Jurusan
+    label_singular: Jurusan
+    folder: src/content/majors
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    preview_path: 'jurusan/{{slug}}'
+    summary: '{{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Nama Lengkap Jurusan, widget: string }
+      - { name: shortTitle, label: Nama Singkat, widget: string, required: false }
+      - { name: description, label: Deskripsi Singkat, widget: text }
+      - { name: icon, label: Ikon, widget: string, required: false, default: 'briefcase' }
+      - { name: image, label: Gambar (opsional), widget: image, required: false, choose_url: true }
+      - { name: order, label: Urutan Tampil, widget: number, default: 0, value_type: int }
+      - { name: features, label: Kompetensi, widget: list, required: false, default: [] }
+      - { name: body, label: Isi Konten, widget: markdown }
+
+  - name: gallery
+    label: Kegiatan
+    label_singular: Kegiatan
+    folder: src/content/gallery
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    preview_path: 'kegiatan'
+    summary: '{{title}}'
+    sortable_fields: [order, date, title]
+    fields:
+      - { name: title, label: Judul Kegiatan, widget: string }
+      - { name: description, label: Deskripsi, widget: text }
+      - { name: date, label: Tanggal, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, required: false, picker_utc: true }
+      - { name: image, label: Gambar (opsional), widget: image, required: false, choose_url: true }
+      - { name: order, label: Urutan Tampil, widget: number, default: 0, value_type: int }
+      - { name: body, label: Isi Konten, widget: markdown, required: false }

@@ -1,0 +1,110 @@
+---
+import { site } from '../data/site';
+
+const nav = [
+  { href: '/', label: 'Beranda' },
+  { href: '/profil/', label: 'Profil' },
+  { href: '/jurusan/', label: 'Jurusan' },
+  { href: '/berita/', label: 'Berita' },
+  { href: '/kegiatan/', label: 'Kegiatan' },
+  { href: '/kontak/', label: 'Kontak' },
+];
+
+const current = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 border-b border-box-border bg-body/85 backdrop-blur-xl">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-3" aria-label={`${site.name} - Beranda`}>
+      <img src="/images/logo.webp" alt="" width="218" height="200" class="h-10 w-auto" />
+      <span class="hidden sm:block leading-tight">
+        <span class="block text-sm font-extrabold text-heading-1">SMK Bhakti Pertiwi</span>
+        <span class="block text-xs text-heading-3">Kota Tangerang</span>
+      </span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi utama">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-full px-4 py-2 text-sm font-semibold transition',
+              isActive(item.href)
+                ? 'bg-primary/10 text-primary'
+                : 'text-heading-2 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/kontak/" class="btn-primary hidden sm:inline-flex !px-5 !py-2 text-xs">Daftar Sekarang</a>
+
+      <button
+        data-switch-theme
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-box-border text-heading-2 transition hover:bg-slate-100 dark:hover:bg-slate-800"
+        aria-label="Ganti mode terang/gelap"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hidden h-5 w-5 dark:block">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="block h-5 w-5 dark:hidden">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+        </svg>
+      </button>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-box-border text-heading-2 lg:hidden"
+        aria-label="Buka menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="hidden border-t border-box-border bg-body lg:hidden" aria-label="Navigasi seluler">
+    <div class="container-page flex flex-col py-3">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-full px-4 py-3 text-sm font-semibold',
+              isActive(item.href) ? 'bg-primary/10 text-primary' : 'text-heading-2 hover:bg-slate-100 dark:hover:bg-slate-800',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/kontak/" class="btn-primary mt-3">Daftar Sekarang</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-nav');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    });
+  }
+</script>

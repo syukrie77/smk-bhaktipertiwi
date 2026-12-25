@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, description, date, category, image } = article.data;
+
+const formatted = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(date);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': category === 'Artikel' ? 'Article' : 'NewsArticle',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  dateModified: date.toISOString(),
+  inLanguage: 'id-ID',
+  articleSection: category,
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@id': `${site.url}/#school` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': `${site.url}/berita/${article.id}/` },
+  image: image ? `${site.url}${image}` : `${site.url}/og-default.jpg`,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  type="article"
+  publishedTime={date}
+  modifiedTime={date}
+  jsonLd={articleSchema}
+>
+  <article>
+    <header class="bg-brand-900 py-14 text-white">
+      <div class="container-page max-w-3xl">
+        <nav class="text-sm text-brand-100/70" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-white">Beranda</a>
+          <span class="mx-2">/</span>
+          <a href="/berita/" class="hover:text-white">Berita</a>
+          <span class="mx-2">/</span>
+          <span class="text-white">{title}</span>
+        </nav>
+        <div class="mt-4 flex items-center gap-2 text-xs font-semibold">
+          <span class="rounded-full bg-accent-400/20 px-2.5 py-1 text-accent-400">{category}</span>
+          <time datetime={date.toISOString()} class="text-brand-100/70">{formatted}</time>
+        </div>
+        <h1 class="mt-4 text-3xl text-white sm:text-4xl lg:text-5xl">{title}</h1>
+        {description && <p class="mt-4 text-lg text-brand-100/80">{description}</p>}
+      </div>
+    </header>
+
+    <div class="container-page max-w-3xl py-14">
+      <div class="prose-content">
+        <Content />
+      </div>
+      <div class="mt-10 border-t border-slate-200 pt-6">
+        <a href="/berita/" class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
+          &larr; Kembali ke Berita
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

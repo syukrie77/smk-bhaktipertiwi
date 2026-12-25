@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  title="Berita & Artikel"
+  description="Berita dan artikel terbaru dari SMK Bhakti Pertiwi Kota Tangerang: kegiatan sekolah, prestasi siswa, kunjungan industri, dan informasi lainnya."
+>
+  <section class="bg-brand-900 py-14 text-white">
+    <div class="container-page">
+      <p class="text-sm font-bold uppercase tracking-wider text-accent-400">Informasi Terkini</p>
+      <h1 class="mt-2 text-4xl text-white sm:text-5xl">Berita & Artikel</h1>
+      <p class="mt-4 max-w-2xl text-brand-100/80">
+        Kegiatan, prestasi, dan informasi terbaru seputar SMK Bhakti Pertiwi Kota Tangerang.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container-page">
+      {articles.length === 0 ? (
+        <p class="text-center text-slate-500">Belum ada berita.</p>
+      ) : (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
