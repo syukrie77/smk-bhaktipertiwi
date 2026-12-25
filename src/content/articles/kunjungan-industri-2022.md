@@ -1,8 +1,11 @@
 ---
-title: "Kunjungan Industri Siswa/i SMK Bhakti Pertiwi"
-description: "Pada bulan Desember 2022, siswa/i melakukan kunjungan industri untuk mendapatkan pengalaman nyata tentang dunia bisnis dan industri."
+title: Kunjungan Industri Siswa/i SMK Bhakti Pertiwi
+description: Pada bulan Desember 2022, siswa/i melakukan kunjungan industri
+  untuk mendapatkan pengalaman nyata tentang dunia bisnis dan industri.
 date: 2022-12-29
-category: "Artikel"
+category: Artikel
+image: /images/kunjungan-industri.jpg
+featured: true
 ---
 
 Pada bulan Desember 2022, siswa/i berkesempatan untuk melakukan kunjungan industri.
